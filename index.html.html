@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ 你最迷人的地方是什麼？</title>
+<meta property="og:title" content="✨ 你最迷人的地方是什麼？">
+<meta property="og:description" content="10道情境題，測出你的隱藏魅力、吸引人的方式，以及最容易被你迷住的人。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f2f8;--card:#fefcff;
+  --border:rgba(140,110,170,0.13);--border-h:rgba(140,110,170,0.28);
+  --purple:#9b7ec8;--purple2:#b99de0;--purple-lt:#e2d6f5;
+  --pink:#d4a0b5;--pink2:#ecc8d8;--pink-lt:#faeef4;
+  --text:#2a1f35;--muted:#6a547a;--faint:#c4aed8;--gold:#9a7050;
+  --sel-bg:rgba(155,126,200,0.07);--sel-bd:rgba(155,126,200,0.38);
+  --tag-bg:rgba(140,110,170,0.08);
+}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+.shape{position:fixed;border-radius:50%;pointer-events:none;z-index:0;opacity:0.5}
+.s1{width:580px;height:580px;background:radial-gradient(circle,#e8d8f8 0%,transparent 70%);top:-200px;right:-180px}
+.s2{width:400px;height:400px;background:radial-gradient(circle,#fae0ec 0%,transparent 70%);bottom:-100px;left:-140px}
+.s3{width:280px;height:280px;background:radial-gradient(circle,#f0e4fc 0%,transparent 70%);top:40%;left:55%}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 28px 100px}
+
+/* INTRO */
+#intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.eyebrow{font-size:10px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';flex:0 0 28px;height:1px;background:var(--faint)}
+.big-em{font-size:28px;margin-bottom:18px;display:block}
+h1{font-family:'Noto Serif TC',serif;font-weight:200;font-size:clamp(26px,5vw,44px);line-height:1.45;color:var(--text);margin-bottom:10px;letter-spacing:.02em}
+h1 em{font-style:normal;color:var(--purple);font-weight:300}
+.sub{font-family:'Noto Serif TC',serif;font-size:13px;font-weight:300;color:var(--faint);letter-spacing:.12em;margin-bottom:36px}
+.rule{width:1px;height:48px;background:linear-gradient(to bottom,transparent,var(--faint),transparent);margin:0 0 32px}
+.desc{font-size:14px;line-height:2.2;color:var(--muted);font-weight:300;margin-bottom:48px;border-left:1px solid var(--purple-lt);padding-left:20px}
+.desc p{margin-bottom:6px}
+.btn-go{display:inline-flex;align-items:center;gap:14px;padding:15px 36px;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;border-radius:50px;color:#fff;font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.12em;cursor:pointer;transition:all .3s;box-shadow:0 4px 24px rgba(155,126,200,0.3)}
+.btn-go:hover{opacity:.9;box-shadow:0 6px 32px rgba(155,126,200,0.4);transform:translateY(-1px)}
+.btn-go svg{transition:transform .3s}
+.btn-go:hover svg{transform:translateX(4px)}
+
+/* QUIZ */
+#quiz{display:none;padding:60px 0}
+.prog-row{display:flex;align-items:center;gap:16px;margin-bottom:48px}
+.prog-bar{flex:1;height:1px;background:var(--purple-lt);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--purple-lt),var(--purple));border-radius:1px;transition:width .55s cubic-bezier(.4,0,.2,1)}
+.prog-lbl{font-size:11px;color:var(--faint);letter-spacing:.08em;white-space:nowrap}
+.qblock{animation:fadeup .5s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.qno{font-size:10px;letter-spacing:.25em;color:var(--faint);text-transform:uppercase;margin-bottom:16px}
+.qtxt{font-family:'Noto Serif TC',serif;font-weight:300;font-size:clamp(17px,2.5vw,21px);line-height:1.8;color:var(--text);margin-bottom:32px;letter-spacing:.02em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:16px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:all .25s;box-shadow:0 1px 4px rgba(140,110,170,0.04)}
+.opt:hover{border-color:var(--border-h);box-shadow:0 2px 12px rgba(140,110,170,0.1);transform:translateY(-1px)}
+.opt.sel{border-color:var(--sel-bd);background:var(--sel-bg);box-shadow:0 2px 16px rgba(140,110,170,0.1)}
+.opt-l{width:28px;height:28px;border-radius:50%;border:1px solid var(--border-h);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--faint);flex-shrink:0;margin-top:2px;transition:all .25s;font-family:'Noto Serif TC',serif}
+.opt.sel .opt-l{background:linear-gradient(135deg,var(--purple),var(--pink));border-color:transparent;color:#fff}
+.opt-main{display:flex;flex-direction:column;gap:4px}
+.opt-t{font-size:14px;line-height:1.6;color:var(--muted);transition:color .25s;font-weight:500}
+.opt-sub{font-size:12px;line-height:1.6;color:var(--faint);transition:color .25s;font-weight:300}
+.opt:hover .opt-t,.opt.sel .opt-t{color:var(--text)}
+.opt:hover .opt-sub,.opt.sel .opt-sub{color:var(--muted)}
+.btn-nxt{margin-top:32px;display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;border:1px solid var(--border-h);border-radius:50px;color:var(--faint);font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:all .3s;opacity:.4;pointer-events:none}
+.btn-nxt.on{opacity:1;pointer-events:all;color:var(--purple);border-color:var(--purple)}
+.btn-nxt.on:hover{background:var(--purple-lt);color:var(--text)}
+
+/* RESULT */
+#result{display:none;padding:60px 0;animation:fadeup .6s ease both}
+.res-eyebrow{font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.res-eyebrow::after{content:'';flex:0 0 28px;height:1px;background:var(--faint)}
+
+/* core charm */
+.core-block{margin-bottom:36px}
+.core-label{font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-bottom:10px}
+.core-type{font-family:'Noto Serif TC',serif;font-weight:300;font-size:clamp(26px,4vw,38px);color:var(--text);margin-bottom:6px;letter-spacing:.04em}
+.core-type span{color:var(--purple)}
+.core-emoji{font-size:26px;margin-right:8px}
+.res-tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
+.res-tag{padding:5px 14px;background:var(--tag-bg);border:1px solid var(--border);border-radius:20px;font-size:11px;color:var(--purple);letter-spacing:.06em;font-family:'Noto Serif TC',serif}
+
+/* hidden charm */
+.hidden-block{background:linear-gradient(135deg,rgba(155,126,200,0.06),rgba(212,160,181,0.06));border:1px solid var(--border-h);border-radius:16px;padding:20px 22px;margin-bottom:28px}
+.hidden-label{font-size:10px;letter-spacing:.22em;color:var(--pink);text-transform:uppercase;margin-bottom:10px}
+.hidden-type{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:300;color:var(--text);margin-bottom:8px}
+.hidden-desc{font-size:13px;line-height:1.9;color:var(--muted);font-weight:300}
+
+.res-rule{width:100%;height:1px;background:var(--border);margin-bottom:24px}
+.res-body{font-size:15px;line-height:2.2;color:var(--muted);margin-bottom:12px;font-weight:300;font-family:'Noto Serif TC',serif}
+.res-body p{margin-bottom:10px}
+
+/* sub sections */
+.sub-section{margin-bottom:20px}
+.sub-title{font-size:11px;letter-spacing:.12em;color:var(--purple);margin-bottom:8px;font-weight:500}
+.sub-body{font-size:14px;line-height:2;color:var(--muted);font-weight:300;font-family:'Noto Serif TC',serif}
+
+.res-rule2{width:100%;height:1px;background:var(--border);margin:28px 0}
+
+.btn-retry{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;border:1px solid var(--border-h);border-radius:50px;color:var(--muted);font-family:'Noto Sans TC',sans-serif;font-size:13px;letter-spacing:.06em;cursor:pointer;transition:all .3s}
+.btn-retry:hover{background:var(--purple-lt);color:var(--purple);border-color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+<div class="wrap">
+
+<section id="intro">
+  <p class="eyebrow">魅力測驗</p>
+  <span class="big-em">✨</span>
+  <h1>在別人眼中，<br>你最<em>迷人</em>的地方是什麼？</h1>
+  <p class="sub">測出你的核心魅力與隱藏吸引力</p>
+  <div class="rule"></div>
+  <div class="desc">
+    <p>你以為自己吸引人的地方，</p>
+    <p>可能不是別人真正被你迷住的原因。</p>
+    <p>這份測驗不問「你覺得自己怎樣」，</p>
+    <p>而是透過情境，測出別人眼中的你。</p>
+    <p>你的核心魅力、隱藏吸引力，</p>
+    <p>以及最容易被你迷住的人。</p>
+    <p style="margin-top:10px">請依直覺作答，不要想太多。</p>
+  </div>
+  <button class="btn-go" onclick="startQuiz()">
+    開始測驗
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</section>
+
+<section id="quiz">
+  <div class="prog-row">
+    <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:4%"></div></div>
+    <span class="prog-lbl" id="ptxt">1 / 12</span>
+  </div>
+  <div class="qblock" id="qblock"></div>
+</section>
+
+<section id="result">
+  <p class="res-eyebrow">你的魅力分析</p>
+  <div class="core-block">
+    <p class="core-label">✦ 核心魅力</p>
+    <div class="core-type" id="ctype"></div>
+    <div class="res-tags" id="rtags"></div>
+  </div>
+  <div class="hidden-block">
+    <p class="hidden-label">☽ 隱藏魅力</p>
+    <div class="hidden-type" id="htype"></div>
+    <div class="hidden-desc" id="hdesc"></div>
+  </div>
+  <div class="res-rule"></div>
+  <div class="res-body" id="rbody"></div>
+  <div class="sub-section">
+    <p class="sub-title">❤️ 最容易被你吸引的人</p>
+    <div class="sub-body" id="rattract"></div>
+  </div>
+  <div class="sub-section">
+    <p class="sub-title">💘 你的魅力對誰最有效</p>
+    <div class="sub-body" id="reffect"></div>
+  </div>
+  <div class="sub-section">
+    <p class="sub-title">⚠️ 你的小缺點</p>
+    <div class="sub-body" id="rflaw"></div>
+  </div>
+  <div class="res-rule2"></div>
+  <button class="btn-retry" onclick="resetQuiz()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 7a5 5 0 1 0 1-3M2 2v3h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    再測一次
+  </button>
+</section>
+
+</div>
+<script>
+const CHARMS={
+  mystery:{
+    emoji:'🌙',name:'神秘感',
+    tags:['若即若離','深度','讓人想靠近','難以捉摸'],
+    body:'你真正迷人的地方，不是你說了什麼，而是你沒說的那些。你身上有一種讓人想靠近又不確定能靠近的距離感，越想了解你，越發現有更多看不透的地方。你不需要主動出擊，別人就會忍不住想走近你。',
+    attract:'喜歡有深度、不好懂的人。容易被你吸引的，往往是那種很想「解開你」的人。',
+    effect:'容易讓慢熱的人對你產生越來越強的興趣，因為你不是一眼就能看完的人。',
+    flaw:'有時候你的距離感會讓人誤以為你不在意，需要在對的時機讓別人知道你其實有在意。',
+    hidden:{
+      自由感:'你的獨立和神秘感疊在一起，讓人覺得你是一個有自己世界的人，反而更想進入。',
+      反差感:'你外表的不好接近和內在的真實樣子，會讓熟悉你的人有一種特別的驚喜感。',
+      智性魅力:'你不只是難懂，你的思考方式也讓人覺得跟你聊天會越來越上癮。',
+      吸引力:'你的存在感不是靠主動，而是靠那種讓人無法忽視的氣場，兩者疊加效果很強。',
+      愉悅感:'你偶爾展現的輕鬆面，會讓人覺得「原來你也有這一面」，這種反差讓人很難忘。',
+      安心感:'你的深度和溫柔疊在一起，會讓人覺得靠近你是安全的，但了解你是一個過程。',
+      細膩感:'你的觀察力和神秘感讓人覺得你好像什麼都看得到，但你選擇不說出來。',
+    }
+  },
+  joy:{
+    emoji:'☀️',name:'愉悅感',
+    tags:['幽默','活力','讓人放鬆','暖場高手'],
+    body:'跟你在一起，氣氛就是會變好。你有一種天生的能力，能讓周圍的人放下防備，覺得輕鬆。你不一定是最搶眼的那個，但你是最讓人覺得「有你真好」的那個。別人在你旁邊，很容易忘記時間。',
+    attract:'喜歡自在、不需要花力氣相處的關係。容易被你吸引的，是那種很需要被治癒、想在關係裡喘口氣的人。',
+    effect:'容易讓本來很緊繃的人在你身邊慢慢放鬆，然後在不知不覺中越來越依賴你的存在。',
+    flaw:'你讓所有人都覺得舒服，有時候別人會搞不清楚你對他們是不是真的有特別的感覺。',
+    hidden:{
+      神秘感:'你的開朗外表下有自己的節奏和邊界，別人以為很好懂，但其實還差得遠。',
+      反差感:'你最讓人意外的，是在輕鬆外表下藏著的認真和深度，讓人越熟越覺得有趣。',
+      智性魅力:'你的幽默不只是搞笑，背後有很清晰的觀察力，讓人覺得你比表面有趣多了。',
+      吸引力:'你的愉悅感和存在感疊在一起，讓你在人群裡很有記憶點，讓人想再見到你。',
+      安心感:'你的溫暖讓人覺得在你旁邊什麼都不用擔心，這是你最強的魅力之一。',
+      細膩感:'你讓人開心的同時，其實一直都在注意每個人的狀態，這讓你的溫暖更有份量。',
+      自由感:'你開心但不黏人，這讓你的愉悅感更有吸引力，因為跟你在一起不會有壓力。',
+    }
+  },
+  comfort:{
+    emoji:'🫶',name:'安心感',
+    tags:['溫柔','可靠','讓人放下防備','有你就夠了'],
+    body:'你身上有一種讓人想靠近的溫度。不是因為你特別會說話，而是因為在你旁邊，人們會感覺到「不需要偽裝」。你的存在本身就是一種安慰，讓人覺得有你在，很多事情好像都沒那麼難了。',
+    attract:'需要穩定感、喜歡在關係裡有安全感的人。容易被你吸引的，往往是那種外表堅強但其實很需要被接住的人。',
+    effect:'容易讓人從朋友慢慢喜歡上你，因為在靠近你的過程中，他們會發現沒有人比你更讓他們安心。',
+    flaw:'你太善於照顧別人，有時候會讓人忘記你自己也需要被照顧。',
+    hidden:{
+      神秘感:'你的溫柔下有自己的深度和邊界，讓人覺得你好懂，但其實還有很多不知道的地方。',
+      愉悅感:'你的溫柔和輕鬆疊在一起，讓人覺得跟你相處是最舒服的事情。',
+      智性魅力:'你的體貼不是隨便給的，背後有很清晰的觀察和思考，讓人覺得你真的很懂他。',
+      吸引力:'你的溫柔和沉靜的存在感，會讓人在不知不覺中越來越注意你。',
+      細膩感:'你的安心感和細膩疊在一起，讓人覺得你是那種「什麼都注意到」的人。',
+      自由感:'你溫柔但不依賴，這讓你的安心感更有吸引力，因為你給的是選擇，不是壓力。',
+      反差感:'你的溫柔外表下有自己的主見和底線，讓人越熟越覺得你比想像中有個性。',
+    }
+  },
+  charisma:{
+    emoji:'🔥',name:'吸引力',
+    tags:['自信','氣場','存在感','不用說話就有魅力'],
+    body:'你不一定是最主動的那個，但你是最讓人注意到的那個。你身上有一種「不用刻意證明自己，也能讓人感受到你」的存在感。你的情緒、表情、說話方式，甚至你的沉默，都會讓人留下印象。越不刻意討好，反而越有吸引力。',
+    attract:'喜歡有主見、有個性、不會過度黏人的人。容易被你吸引的，是那種本來不輕易心動的人。',
+    effect:'容易讓人第一次見面就留下印象，然後在事後反覆回想跟你相處的細節。',
+    flaw:'你太習慣讓別人來靠近你，有時候會讓真正喜歡你的人覺得距離很遠，不敢靠近。',
+    hidden:{
+      神秘感:'你的氣場和若即若離的距離感疊在一起，讓人覺得你是一個很難真正了解的人。',
+      愉悅感:'你偶爾展現的輕鬆和幽默，會讓一直很有氣場的你突然變得很有親切感。',
+      智性魅力:'你的存在感加上你說話的方式，讓人覺得你不只是好看，你說的話也很有份量。',
+      安心感:'你的強勢外表下有溫柔的地方，讓熟悉你的人覺得被你保護是很特別的感受。',
+      細膩感:'你的觀察力讓你的存在感更有深度，因為你不只是有氣場，你還真的很懂人。',
+      自由感:'你的獨立和自信疊在一起，讓你看起來像一個有自己世界的人，反而更吸引人。',
+      反差感:'你外表的強勢和內在的細膩落差，讓越認識你的人越覺得你有趣。',
+    }
+  },
+  intellect:{
+    emoji:'🧠',name:'智性魅力',
+    tags:['思考','談吐','越聊越上癮','讓人想繼續'],
+    body:'跟你聊天，很容易讓人上癮。不是因為你特別會說笑話，而是因為你說的話常常讓人「沒想過但覺得很對」。你的觀點、你的邏輯、你對事情的角度，都會讓人覺得跟你聊天是一件值得花時間的事。',
+    attract:'喜歡有想法、不只是聊表面的人。容易被你吸引的，是那種需要有共鳴、有深度對話的人。',
+    effect:'容易讓人在聊天之後一直在想你說過的話，然後想找你再聊一次。',
+    flaw:'你有時候太在意想法和邏輯，情感表達會相對少一點，讓人不確定你對他們的感覺。',
+    hidden:{
+      神秘感:'你的思考方式讓人覺得你永遠有更多沒說出來的，讓人想繼續挖下去。',
+      愉悅感:'你偶爾說出的金句或冷笑話，讓你的智性魅力多了一點輕鬆感，更讓人喜歡。',
+      吸引力:'你說話的方式和你的存在感疊在一起，讓你在人群裡很有記憶點。',
+      安心感:'你的理性和分析能力讓人覺得在你旁邊很有安全感，因為你好像什麼都能解決。',
+      細膩感:'你的觀察力和思考力疊在一起，讓人覺得你真的很懂他，不只是聰明而已。',
+      自由感:'你有自己的思想世界，不需要別人認同，這種獨立讓你的魅力更有份量。',
+      反差感:'你的理性外表下有感性的地方，讓人越認識越覺得你比想像中立體。',
+    }
+  },
+  subtle:{
+    emoji:'🌸',name:'細膩感',
+    tags:['察覺','體貼','你總是注意到','被你看見的感覺'],
+    body:'你有一種別人很難學會的能力：你總是注意到別人沒注意的事情。一個細微的表情變化、一句話背後的情緒、一個對方沒說出口的需要，你都看得到。讓人覺得「被你看見」，是一種很特別的感受。',
+    attract:'需要被理解、希望在關係裡被真正看見的人。容易被你吸引的，是那種習慣照顧別人但從來沒被好好照顧過的人。',
+    effect:'容易讓人在不知不覺中對你產生很深的依賴，因為沒有人像你這樣真的在注意他們。',
+    flaw:'你很擅長照顧別人的感受，有時候反而忘記說出自己真正的想法。',
+    hidden:{
+      神秘感:'你的細膩讓你觀察到很多，但你選擇不全部說出來，這讓人覺得你很深。',
+      愉悅感:'你體貼的方式常常帶著一點溫柔的幽默，讓人覺得被你照顧是很開心的事。',
+      智性魅力:'你的觀察力和思考力讓你的體貼不只是感覺，而是真的說到點上。',
+      吸引力:'你的細膩讓你的存在感很獨特，因為你是那種讓人覺得「有你在很不一樣」的人。',
+      安心感:'你的細膩和溫柔疊在一起，讓人覺得在你旁邊什麼都可以說，什麼都不用擔心。',
+      自由感:'你細心但不黏人，這讓你的體貼更有吸引力，因為你給的是關注，不是壓力。',
+      反差感:'你的細膩外表下有自己很清楚的立場和個性，讓人越熟越覺得你很有層次。',
+    }
+  },
+  freedom:{
+    emoji:'🪽',name:'自由感',
+    tags:['獨立','不黏','有自己的世界','反而讓人更想靠近'],
+    body:'你有自己的生活、自己的節奏、自己的世界。你不需要別人來定義你，也不會為了迎合誰而改變自己。這種獨立和自在，反而讓人更想靠近你。因為跟你在一起，不會有壓力，只有那種想要進入你的世界的好奇。',
+    attract:'喜歡有自己個性、不會過度依賴的人。容易被你吸引的，是那種在關係裡很需要空間、不喜歡被黏住的人。',
+    effect:'容易讓人從想了解你，慢慢變成捨不得離開你的世界。',
+    flaw:'你的獨立有時候讓人覺得你不太需要他們，讓真正喜歡你的人不確定該怎麼靠近。',
+    hidden:{
+      神秘感:'你的自由和獨立讓你看起來深不可測，讓人覺得永遠還有更多不了解的地方。',
+      愉悅感:'你自在的狀態讓人覺得跟你在一起很輕鬆，不用想太多，就是很舒服。',
+      智性魅力:'你有自己的想法和世界觀，讓人覺得跟你聊天總是很有收穫。',
+      吸引力:'你的獨立和沉穩疊在一起，讓你看起來有一種不用說話就很有氣場的感覺。',
+      安心感:'你不依賴別人，但你在的時候讓人覺得很安心，這種平衡很少見。',
+      細膩感:'你的自由讓你有更多空間觀察別人，讓你的體貼來得不頻繁但很準確。',
+      反差感:'你獨立的外表下有很豐富的情感，讓越認識你的人越覺得你有意思。',
+    }
+  },
+  contrast:{
+    emoji:'💎',name:'反差感',
+    tags:['外表與內在落差','越認識越有趣','讓人意外','難以定義'],
+    body:'你最迷人的地方，是你讓人一直在更新對你的認識。第一印象是一個樣，熟了又是另一個樣，每一層都讓人覺得「原來還有這一面」。你不是一眼就能看懂的人，而這正是你最大的魅力。',
+    attract:'喜歡有深度、不好預測的人。容易被你吸引的，是那種喜歡慢慢發現一個人的人。',
+    effect:'容易讓人越認識越喜歡，因為你的魅力不是一開始就全部釋放，而是越來越強。',
+    flaw:'你的多面性有時候讓人不確定哪個才是真正的你，在關係裡可能需要多一點的穩定感。',
+    hidden:{
+      神秘感:'你的反差和若即若離疊在一起，讓人覺得你是一個永遠看不完的人。',
+      愉悅感:'你意想不到的幽默感，常常是讓人第一次對你改觀的關鍵。',
+      智性魅力:'你的反差背後有豐富的思考和觀察，讓人越聊越覺得你很有趣。',
+      吸引力:'你的反差感讓你在人群裡很有記憶點，因為你是那種讓人想再見到的人。',
+      安心感:'你的意外溫柔，往往是讓人從喜歡你到愛上你的關鍵一步。',
+      細膩感:'你注意到別人沒注意的事，然後用出人意料的方式表達，這讓你的體貼很有魅力。',
+      自由感:'你的反差和獨立疊在一起，讓人覺得你是一個有自己世界、且那個世界很值得探索的人。',
+    }
+  }
+};
+
+const CHARM_KEYS=['mystery','joy','comfort','charisma','intellect','subtle','freedom','contrast'];
+const CHARM_NAMES={mystery:'神秘感',joy:'愉悅感',comfort:'安心感',charisma:'吸引力',intellect:'智性魅力',subtle:'細膩感',freedom:'自由感',contrast:'反差感'};
+
+const QS=[
+  {q:'你和一個剛認識的人聊天，對方問你「你平常都在做什麼？」你比較可能？',opts:[
+    {l:'A',t:'很自然地分享，聊到有趣的地方停不下來',sub:'說話停不下來是你的特質',s:['joy','joy']},
+    {l:'B',t:'簡單講一點，但不會把生活全部交代出去',sub:'保留一些，讓對方繼續好奇',s:['mystery','mystery']},
+    {l:'C',t:'反問對方，把話題帶回他身上',sub:'你更想了解他',s:['charisma','intellect']},
+    {l:'D',t:'看氣氛，有興趣才慢慢說自己的想法',sub:'不急，等時機對了再說',s:['intellect','freedom']}
+  ]},
+  {q:'朋友心情不好來找你，你通常會？',opts:[
+    {l:'A',t:'先陪他把事情講完，不急著給建議',sub:'讓他說完比什麼都重要',s:['subtle','subtle']},
+    {l:'B',t:'想辦法逗他笑，讓氣氛不要太沉',sub:'讓他先喘口氣再說',s:['joy','joy']},
+    {l:'C',t:'幫他分析問題，找出真正卡住他的地方',sub:'解決問題比安慰更實際',s:['intellect','intellect']},
+    {l:'D',t:'不說大道理，默默陪著他',sub:'有時候陪伴就夠了',s:['comfort','comfort']}
+  ]},
+  {q:'有人對你說「第一次見你，我覺得你有點難接近」，你的反應？',opts:[
+    {l:'A',t:'「真的假的？我明明很好相處。」',sub:'你沒想到別人這樣覺得',s:['joy','contrast']},
+    {l:'B',t:'「很多人都這樣說。」',sub:'你知道，你也不太想解釋',s:['charisma','mystery']},
+    {l:'C',t:'「熟了之後你就知道不是這樣了。」',sub:'你需要時間讓人了解你',s:['contrast','contrast']},
+    {l:'D',t:'覺得有點好笑，反而想知道他當初為什麼這樣覺得',sub:'你對別人的觀察很感興趣',s:['mystery','intellect']}
+  ]},
+  {q:'在一個你不太熟的聚會裡，你比較容易？',opts:[
+    {l:'A',t:'很快找到話題，讓氣氛熱起來',sub:'讓場子活起來是你擅長的',s:['joy','joy']},
+    {l:'B',t:'待在角落，但偶爾說一句讓全場笑出來的話',sub:'不搶眼，但讓人記住',s:['contrast','mystery']},
+    {l:'C',t:'認真聽別人說話，說話時大家會安靜下來聽',sub:'你說的話有份量',s:['charisma','intellect']},
+    {l:'D',t:'默默觀察，知道每個人在想什麼',sub:'看人比說話更有趣',s:['subtle','freedom']}
+  ]},
+  {q:'有人說「你跟我想像的不一樣」，通常是因為？',opts:[
+    {l:'A',t:'你看起來冷，但其實很好笑',sub:'外表嚴肅，內在搞怪',s:['contrast','joy']},
+    {l:'B',t:'你看起來隨和，但其實很有想法',sub:'不強調，但真的很有主見',s:['contrast','intellect']},
+    {l:'C',t:'你看起來外向，但其實很享受一個人',sub:'你需要時間充電',s:['freedom','contrast']},
+    {l:'D',t:'你看起來普通，但說話的時候讓人覺得你很特別',sub:'越聊越有趣是你的特質',s:['contrast','mystery']}
+  ]},
+  {q:'你最享受哪種聊天狀態？',opts:[
+    {l:'A',t:'話題停不下來，兩個人都忘記時間',sub:'這種狀態讓你覺得最對',s:['joy','intellect']},
+    {l:'B',t:'不需要一直說話，沉默也不尷尬',sub:'在一起，不說話也舒服',s:['freedom','comfort']},
+    {l:'C',t:'對方越問越多，越來越想了解你',sub:'你喜歡被人想了解',s:['mystery','mystery']},
+    {l:'D',t:'你說的話讓對方一直在思考',sub:'有後勁的對話讓你很滿足',s:['intellect','intellect']}
+  ]},
+  {q:'別人通常用哪句話描述你？',opts:[
+    {l:'A',t:'「跟你在一起很放鬆，不需要偽裝」',sub:'你讓人覺得安全',s:['comfort','comfort']},
+    {l:'B',t:'「你有時候很難猜，但這樣反而更吸引人」',sub:'你的不好懂是你的魅力',s:['mystery','mystery']},
+    {l:'C',t:'「你說的話我常常會記很久」',sub:'你的話有留下來的力道',s:['intellect','intellect']},
+    {l:'D',t:'「你不用特別做什麼，就是有一種存在感」',sub:'你的氣場不是刻意的',s:['charisma','charisma']}
+  ]},
+  {q:'你喜歡的人在你旁邊，你比較容易？',opts:[
+    {l:'A',t:'很自然地讓氣氛變輕鬆，讓他覺得舒服',sub:'讓他笑是你最喜歡的事',s:['joy','comfort']},
+    {l:'B',t:'說一些讓他有點意外、想繼續了解你的話',sub:'讓他對你好奇',s:['mystery','contrast']},
+    {l:'C',t:'不刻意靠近，但讓他意識到你的存在',sub:'你不用主動，他就會注意到你',s:['charisma','freedom']},
+    {l:'D',t:'細心注意他的狀態，在對的時機做對的事',sub:'你的體貼讓他覺得被看見',s:['subtle','subtle']}
+  ]},
+  {q:'你覺得自己最吸引人的時刻是？',opts:[
+    {l:'A',t:'在做自己喜歡的事情、完全投入的時候',sub:'你最美的樣子是認真的樣子',s:['freedom','charisma']},
+    {l:'B',t:'說出一個讓對方沒想到的觀點的時候',sub:'你說話的方式讓人眼睛一亮',s:['intellect','intellect']},
+    {l:'C',t:'笑起來、或是突然開玩笑的時候',sub:'你的輕鬆感讓人很想靠近',s:['joy','contrast']},
+    {l:'D',t:'安靜陪著某個人、什麼都不說的時候',sub:'你的陪伴本身就是一種力量',s:['comfort','subtle']}
+  ]},
+  {q:'一段新的關係開始時，你通常是？',opts:[
+    {l:'A',t:'慢熱，但一旦熟了就讓人很難離開',sub:'你的魅力是需要時間才感受到的',s:['mystery','comfort']},
+    {l:'B',t:'一開始就讓對方覺得有趣，越深入越有驚喜',sub:'你每一層都不一樣',s:['contrast','contrast']},
+    {l:'C',t:'不主動，但對方會忍不住靠近你',sub:'你有一種不需要說話的吸引力',s:['charisma','freedom']},
+    {l:'D',t:'很快讓對方有安全感，覺得可以信任你',sub:'你讓人覺得靠近你是安全的',s:['comfort','subtle']}
+  ]},
+  {q:'你傳訊息的風格比較接近？',opts:[
+    {l:'A',t:'認真回，常說讓對方覺得「你真的有在聽」的話',sub:'你的回覆讓人覺得被重視',s:['subtle','subtle']},
+    {l:'B',t:'回得慢，但每次回覆都讓人覺得值得等',sub:'你的訊息有份量',s:['mystery','freedom']},
+    {l:'C',t:'會突然丟一個很有趣的話題或梗，帶動氣氛',sub:'你讓對話一直有新的東西',s:['joy','contrast']},
+    {l:'D',t:'不多說，但說到點上，讓對方自己去想',sub:'你的訊息有後勁',s:['intellect','mystery']}
+  ]},
+  {q:'如果用一個畫面形容別人眼中的你，最像哪個？',opts:[
+    {l:'A',t:'一本封面很普通但內容讓人一直想翻的書',sub:'越了解越有趣',s:['contrast','mystery']},
+    {l:'B',t:'一個不管走到哪裡都讓人注意到的人',sub:'你的存在感不需要解釋',s:['charisma','charisma']},
+    {l:'C',t:'一個讓人靠近就覺得安心、不想離開的地方',sub:'你的溫度讓人依賴',s:['comfort','comfort']},
+    {l:'D',t:'一個說了一句話讓你思考三天的人',sub:'你的話留得住人',s:['intellect','subtle']}
+  ]}
+];
+
+let cur=0,scores={mystery:0,joy:0,comfort:0,charisma:0,intellect:0,subtle:0,freedom:0,contrast:0},picked=false;
+
+function startQuiz(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+
+function render(){
+  picked=false;
+  const q=QS[cur];
+  document.getElementById('pfill').style.width=(cur/QS.length*100+4)+'%';
+  document.getElementById('ptxt').textContent=(cur+1)+' / '+QS.length;
+  const b=document.getElementById('qblock');
+  b.innerHTML=`
+    <p class="qno">Question ${String(cur+1).padStart(2,'0')}</p>
+    <p class="qtxt">${q.q}</p>
+    <div class="opts">${q.opts.map(o=>`
+      <div class="opt" data-s='${JSON.stringify(o.s)}' onclick="pick(this)">
+        <div class="opt-l">${o.l}</div>
+        <div class="opt-main">
+          <div class="opt-t">${o.t}</div>
+          <div class="opt-sub">${o.sub}</div>
+        </div>
+      </div>`).join('')}
+    </div>
+    <button class="btn-nxt" id="bnxt" onclick="next()">
+      ${cur<QS.length-1?'下一題':'看結果'}
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>`;
+  b.style.animation='none';b.offsetHeight;b.style.animation='fadeup .45s ease both';
+}
+
+function pick(el){
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('bnxt').classList.add('on');
+  picked=true;
+}
+
+function next(){
+  if(!picked)return;
+  const sel=document.querySelector('.opt.sel');
+  const keys=JSON.parse(sel.dataset.s);
+  keys.forEach(k=>scores[k]++);
+  cur++;
+  if(cur>=QS.length)showResult();else render();
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display='none';
+  document.getElementById('result').style.display='block';
+
+  const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const coreKey=sorted[0][0];
+  const hiddenKey=sorted[1][0];
+  const core=CHARMS[coreKey];
+  const hidden=CHARMS[hiddenKey];
+
+  document.getElementById('ctype').innerHTML=`<span class="core-emoji">${core.emoji}</span><span>${core.name}</span>`;
+  document.getElementById('rtags').innerHTML=core.tags.map(t=>`<span class="res-tag">${t}</span>`).join('');
+  document.getElementById('htype').innerHTML=`${hidden.emoji} ${hidden.name}`;
+  document.getElementById('hdesc').textContent=core.hidden[hidden.name]||'你的隱藏魅力和核心魅力相互呼應，讓你的吸引力更有層次。';
+  document.getElementById('rbody').innerHTML=core.body.split('。').filter(Boolean).map(s=>`<p>${s}。</p>`).join('');
+  document.getElementById('rattract').textContent=core.attract;
+  document.getElementById('reffect').textContent=core.effect;
+  document.getElementById('rflaw').textContent=core.flaw;
+}
+
+function resetQuiz(){
+  cur=0;
+  scores={mystery:0,joy:0,comfort:0,charisma:0,intellect:0,subtle:0,freedom:0,contrast:0};
+  picked=false;
+  document.getElementById('result').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  render();
+}
+</script>
+</body>
+</html>
